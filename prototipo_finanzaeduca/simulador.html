@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Multidispositivo - FinanzaEduca RD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+  <header class="bg-slate-950 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="font-bold text-emerald-400 text-lg">FinanzaEduca RD</span>
+      <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Simulador de Pantalla</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="cambiarDispositivo('movil')" id="btn-movil" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">📱 Móvil (390px)</button>
+      <button onclick="cambiarDispositivo('tablet')" id="btn-tablet" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">📋 Tablet (768px)</button>
+      <button onclick="cambiarDispositivo('desktop')" id="btn-desktop" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">💻 Escritorio (100%)</button>
+      <a href="index.html" target="_blank" class="ml-2 text-xs text-emerald-400 underline hover:text-emerald-300">Abrir Directo &rarr;</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-4 overflow-auto">
+    <div id="frame-wrapper" class="w-[390px] h-[780px] bg-black rounded-[40px] p-3 shadow-2xl transition-all duration-300 border-4 border-slate-700">
+      <iframe id="preview-frame" src="index.html" class="w-full h-full rounded-[28px] bg-white border-0" title="FinanzaEduca RD Preview"></iframe>
+    </div>
+  </main>
+
+  <script>
+    function cambiarDispositivo(tipo) {
+      const wrapper = document.getElementById('frame-wrapper');
+      const btnMovil = document.getElementById('btn-movil');
+      const btnTablet = document.getElementById('btn-tablet');
+      const btnDesktop = document.getElementById('btn-desktop');
+
+      btnMovil.className = "px-3 py-1.5 rounded-lg text-xs font-bold " + (tipo === 'movil' ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700");
+      btnTablet.className = "px-3 py-1.5 rounded-lg text-xs font-bold " + (tipo === 'tablet' ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700");
+      btnDesktop.className = "px-3 py-1.5 rounded-lg text-xs font-bold " + (tipo === 'desktop' ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700");
+
+      if (tipo === 'movil') {
+        wrapper.className = "w-[390px] h-[780px] bg-black rounded-[40px] p-3 shadow-2xl transition-all duration-300 border-4 border-slate-700";
+      } else if (tipo === 'tablet') {
+        wrapper.className = "w-[768px] h-[850px] bg-black rounded-[30px] p-3 shadow-2xl transition-all duration-300 border-4 border-slate-700";
+      } else {
+        wrapper.className = "w-full h-[90vh] bg-transparent rounded-none p-0 shadow-none border-0 transition-all duration-300";
+      }
+    }
+  </script>
+</body>
+</html>

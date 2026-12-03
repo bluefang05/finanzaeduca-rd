@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth" id="html-root" style="font-size: 16px;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinanzaEduca RD - Educación Financiera Popular, Presupuesto, El San & Microfinanzas</title>
+  <meta name="description" content="Plataforma interactiva gratuita de educación presupuestaria con simulador multidispositivo, letra grande, lectura por voz (TTS), simulador del San y comparador del 20% en RD.">
+  <meta property="og:title" content="FinanzaEduca RD - Educación Financiera Popular con Voz (TTS)">
+  <meta property="og:description" content="Simuladores en RD$, prevención de usura, análisis del San y lectura por voz con alta legibilidad.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://finanzaeduca-rd.netlify.app/">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              600: '#0284c7',
+              800: '#075985',
+              900: '#0c4a6e',
+              deep: '#0a2540',
+              accent: '#059669',
+              amber: '#d97706',
+              danger: '#dc2626'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #printable-certificate, #printable-certificate * { visibility: visible; }
+      #printable-certificate { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+    }
+    .tts-active {
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+    .phone-bezel {
+      border: 12px solid #0f172a;
+      border-radius: 46px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 2px #334155;
+    }
+    .tablet-bezel {
+      border: 16px solid #0f172a;
+      border-radius: 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 2px #334155;
+    }
+
+    /* ESTILOS DE MODO OSCURO (DARK MODE) */
+    html.dark {
+      color-scheme: dark;
+    }
+    html.dark body {
+      background-color: #050a14 !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark #main-web-wrapper {
+      background-color: #050a14 !important;
+    }
+    html.dark section.bg-white,
+    html.dark .bg-white {
+      background-color: #0d1527 !important;
+      color: #f8fafc !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #08101d !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #131e33 !important;
+      border-color: #334155 !important;
+    }
+    html.dark .text-slate-900 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-800 {
+      color: #f1f5f9 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #94a3b8 !important;
+    }
+    html.dark .border-slate-200, 
+    html.dark .border-slate-100 {
+      border-color: #1e293b !important;
+    }
+    html.dark input[type="range"] {
+      background-color: #1e293b !important;
+    }
+    html.dark input[type="text"],
+    html.dark input[type="number"],
+    html.dark select {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: rgba(5, 150, 105, 0.15) !important;
+      border-color: rgba(5, 150, 105, 0.35) !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(225, 29, 72, 0.15) !important;
+      border-color: rgba(225, 29, 72, 0.35) !important;
+      color: #fda4af !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(217, 119, 6, 0.15) !important;
+      border-color: rgba(217, 119, 6, 0.35) !important;
+      color: #fcd34d !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-900 leading-normal min-h-screen flex flex-col w-full overflow-x-hidden">
+
+  <!-- BARRA DE DEMOSTRACIÓN MULTI-DISPOSITIVO (SOLO VISIBLE EN ESCRITORIO) -->
+  <aside id="demo-device-bar" class="hidden lg:flex bg-slate-950 text-white text-xs px-4 sm:px-6 py-2.5 items-center justify-between border-b border-slate-800 sticky top-0 z-50 select-none shadow-md">
+    <div class="flex items-center gap-2.5 min-w-0 pr-4">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0 animate-pulse"></span>
+      <span class="text-slate-300 text-xs truncate">
+        <strong class="text-white">FinanzaEduca RD:</strong> Prototipo interactivo de libre acceso para RSE y educación comunitaria.
+      </span>
+    </div>
+
+    <!-- BOTONES DE CAMBIO DE DISPOSITIVO -->
+    <div class="flex items-center gap-4 flex-shrink-0">
+      <span id="label-demo-resolucion" class="text-xs font-mono text-emerald-400 hidden xl:inline font-bold">100% Pantalla Completa</span>
+      
+      <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs gap-1">
+        <!-- MÓVIL -->
+        <button onclick="cambiarVistaDemo('mobile')" id="btn-demo-mobile" class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-slate-300 hover:text-white transition-all font-semibold text-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span>Móvil (390px)</span>
+        </button>
+
+        <!-- TABLETA -->
+        <button onclick="cambiarVistaDemo('tablet')" id="btn-demo-tablet" class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-slate-300 hover:text-white transition-all font-semibold text-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span>Tableta (768px)</span>
+        </button>
+
+        <!-- PANTALLA COMPLETA -->
+        <button onclick="cambiarVistaDemo('desktop')" id="btn-demo-desktop" class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 bg-emerald-500 text-slate-950 font-bold transition-all shadow text-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Escritorio (100%)</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENEDOR SIMULADOR (VISIBLE AL ACTIVAR MÓVIL O TABLETA) -->
+  <div id="simulador-stage" class="hidden flex-1 bg-[#0a192f] items-center justify-center p-6 min-h-[calc(100vh-50px)] overflow-auto select-none">
+    <div id="simulador-frame-container" class="phone-bezel relative bg-black overflow-hidden flex flex-col shadow-2xl transition-all duration-300" style="width: 390px; height: 820px;">
+      
+      <!-- BARRA DE ESTADO SUPERIOR CON ISLA DINÁMICA -->
+      <div id="simulador-phone-status-bar" class="w-full h-12 bg-black text-white px-6 flex items-center justify-between text-xs font-semibold select-none flex-shrink-0 z-30 border-b border-slate-800">
+        <span class="font-mono text-white/90 text-xs w-12">9:41</span>
+        <div class="w-28 h-6 bg-slate-900 rounded-full border border-slate-800 flex items-center justify-center gap-2 shadow-inner px-2">
+          <div class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700 flex-shrink-0"></div>
+          <div class="w-8 h-1 rounded-full bg-slate-700 flex-shrink-0"></div>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-white/90 text-xs w-12">
+          <span class="font-bold">5G</span>
+          <div class="w-4 h-2 border border-white/80 rounded-sm p-0.5 flex items-center">
+            <div class="w-full h-full bg-white rounded-2xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IFRAME QUE EMBEBE LA VISTA EXACTA -->
+      <iframe id="simulador-iframe" src="about:blank" class="w-full flex-1 bg-white border-0" title="FinanzaEduca RD Vista Dispositivo"></iframe>
+
+      <!-- BARRA DE INICIO INFERIOR -->
+      <div id="simulador-phone-home-bar" class="w-full bg-black py-1.5 flex items-center justify-center flex-shrink-0 z-30">
+        <div class="w-28 h-1 bg-white/40 rounded-full"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL DE LA WEB (VISTA DE ESCRITORIO POR DEFECTO) -->
+  <div id="main-web-wrapper" class="flex-1 flex flex-col w-full">
+
+    <!-- BARRA SUPERIOR INSTITUCIONAL -->
+    <header class="sticky top-0 lg:top-[45px] z-40 bg-brand-deep/95 backdrop-blur-md border-b border-white/10 text-white shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-accent to-emerald-400 flex items-center justify-center text-white font-extrabold text-2xl shadow-md">
+            $
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-2xl tracking-tight text-white flex items-center gap-1.5">
+              FinanzaEduca <span class="text-emerald-400">RD</span>
+            </span>
+            <span class="text-xs text-slate-200 block font-semibold tracking-wide">Inclusión & Cultura Financiera Comunitaria</span>
+          </div>
+        </div>
+
+        <!-- Menú desktop con letra cómoda -->
+        <nav class="hidden lg:flex items-center space-x-2 text-sm font-bold">
+          <a href="#presupuesto" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Presupuesto</a>
+          <a href="#san-Comunitario" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">El San</a>
+          <a href="#comparador" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">El 20% vs Banco</a>
+          <a href="#cuotitas" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Cuotitas</a>
+          <a href="#microcaja" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Caja Negocio</a>
+          <a href="#metas" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Metas</a>
+          <a href="#trivia" class="px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">Trivia</a>
+          <a href="#diploma" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 shadow-sm transition">Certificado</a>
+        </nav>
+
+        <!-- Centro de Accesibilidad & Confort Visual (Letra + Modo Oscuro) -->
+        <div class="flex items-center gap-2">
+          <!-- Selector de Tamaño de Letra -->
+          <div class="flex items-center gap-1.5 bg-white/10 p-1.5 rounded-xl border border-white/20">
+            <span class="text-xs text-slate-300 font-bold px-1 hidden sm:inline">Letra:</span>
+            <button onclick="cambiarTamanoLetra(15)" id="btn-font-normal" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/20 text-white hover:bg-white/30" title="Tamaño Normal">A</button>
+            <button onclick="cambiarTamanoLetra(17.5)" id="btn-font-grande" class="px-2.5 py-1 rounded-lg text-sm font-black bg-emerald-600 text-white hover:bg-emerald-500" title="Tamaño Grande">A+</button>
+            <button onclick="cambiarTamanoLetra(20)" id="btn-font-extragrande" class="px-2.5 py-1 rounded-lg text-base font-black bg-white/20 text-white hover:bg-white/30" title="Tamaño Extra Grande">A++</button>
+          </div>
+
+          <!-- Botón de Alternancia Modo Claro / Modo Oscuro -->
+          <button onclick="toggleTemaOscuro()" id="btn-toggle-dark" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs transition shadow-sm" title="Alternar Modo Claro / Modo Oscuro">
+            <span id="dark-icon" class="text-sm">🌙</span>
+            <span id="dark-text" class="hidden md:inline font-bold">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BANNER CONTEXTUAL RSE -->
+    <section class="bg-gradient-to-r from-brand-900 via-brand-deep to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-brand-800">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-sm font-bold text-emerald-300 mb-5">
+          <span>🇩🇴</span> Plataforma Didáctica Adaptada al Contexto Dominicano &bull; Letra Grande y Con Voz
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight mb-5 text-white">
+          Aprende a cuidar tu dinero, vencer la usura y hacer crecer tu negocio
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-200 max-w-3xl mx-auto leading-relaxed mb-8 font-medium">
+          Simuladores en pesos dominicanos (RD$) con números grandes y explicaciones en voz alta para organizar los gastos de la casa, desenmascarar el 20% del barrio y proteger el capital de tu colmado o taller.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 text-base">
+          <button onclick="leerIntro()" id="btn-tts-intro" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-7 py-3.5 rounded-xl shadow-xl transition flex items-center gap-2.5 text-base">
+            <span id="icon-tts-intro" class="text-xl">🔊</span> Escuchar Explicación en Audio
+          </button>
+          <a href="#san-Comunitario" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3.5 rounded-xl border border-white/20 backdrop-blur-sm transition flex items-center gap-2">
+            <span>🤝</span> Analizar el "San"
+          </a>
+          <a href="#comparador" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3.5 rounded-xl border border-white/20 backdrop-blur-sm transition flex items-center gap-2">
+            <span>⚖️</span> El 20% vs Banco
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+      <!-- SECCIÓN 1: SIMULADOR DE PRESUPUESTO FAMILIAR EN RD$ -->
+      <section id="presupuesto" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 text-emerald-700 text-sm font-extrabold uppercase tracking-wider mb-2">
+              <span>💰 Módulo 1</span> &bull; <span>Economía del Hogar</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+              Simulador de Presupuesto Familiar Popular (RD$)
+            </h2>
+            <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+              Ajusta tu ingreso mensual y los gastos reales del hogar. Diagnóstico instantáneo con números grandes.
+            </p>
+          </div>
+
+          <button onclick="leerPresupuesto()" id="btn-tts-presupuesto" class="self-start md:self-center shrink-0 inline-flex items-center gap-2.5 bg-slate-900 hover:bg-brand-900 text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-md transition">
+            <span id="icon-tts-presupuesto" class="text-lg">🔊</span> Escuchar Diagnóstico
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Controles de Presupuesto -->
+          <div class="lg:col-span-7 space-y-6 bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-base sm:text-lg font-extrabold text-slate-900">Ingreso Mensual del Hogar (RD$)</label>
+                <span id="label-ingreso" class="text-xl sm:text-2xl font-black text-emerald-700 font-display">RD$ 35,000</span>
+              </div>
+              <input type="range" id="input-ingreso" min="15000" max="120000" step="1000" value="35000" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+            </div>
+
+            <div class="border-t border-slate-200 pt-6 space-y-5">
+              <h4 class="text-sm font-extrabold text-slate-600 uppercase tracking-wider">Gastos Fijos y Cotidianos en RD$</h4>
+
+              <div>
+                <div class="flex justify-between text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                  <span>🛒 Colmado y Alimentación</span>
+                  <span id="label-gasto-comida" class="text-brand-900 font-extrabold">RD$ 13,000</span>
+                </div>
+                <input type="range" id="gasto-comida" min="5000" max="50000" step="500" value="13000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-800">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                  <span>🏠 Alquiler o Mantenimiento</span>
+                  <span id="label-gasto-vivienda" class="text-brand-900 font-extrabold">RD$ 9,000</span>
+                </div>
+                <input type="range" id="gasto-vivienda" min="3000" max="40000" step="500" value="9000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-800">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                  <span>🚌 Pasajes / Concho / OMSA / Gasolina</span>
+                  <span id="label-gasto-transporte" class="text-brand-900 font-extrabold">RD$ 4,500</span>
+                </div>
+                <input type="range" id="gasto-transporte" min="1000" max="15000" step="250" value="4500" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-800">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                  <span>💡 Luz (Edeeste/Edesur/Edenorte) y Servicios</span>
+                  <span id="label-gasto-servicios" class="text-brand-900 font-extrabold">RD$ 2,200</span>
+                </div>
+                <input type="range" id="gasto-servicios" min="500" max="12000" step="100" value="2200" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-800">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                  <span>📱 Celular, Recargas e Internet</span>
+                  <span id="label-gasto-telecom" class="text-brand-900 font-extrabold">RD$ 1,500</span>
+                </div>
+                <input type="range" id="gasto-telecom" min="300" max="6000" step="100" value="1500" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-800">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                  <span>💊 Salud, Farmacia e Imprevistos</span>
+                  <span id="label-gasto-salud" class="text-brand-900 font-extrabold">RD$ 1,800</span>
+                </div>
+                <input type="range" id="gasto-salud" min="500" max="15000" step="100" value="1800" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-800">
+              </div>
+            </div>
+          </div>
+
+          <!-- Tablero de Resultados de Presupuesto -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-brand-deep text-white p-7 sm:p-9 rounded-2xl shadow-xl space-y-6">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <span class="text-sm font-extrabold uppercase text-slate-300">Balance del Mes</span>
+              <span id="tag-estado-salud" class="text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Superávit</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex justify-between items-center text-sm sm:text-base">
+                <span class="text-slate-300 font-medium">Total Ingresos:</span>
+                <span id="res-ingreso-total" class="font-bold text-slate-100 text-lg">RD$ 35,000</span>
+              </div>
+              <div class="flex justify-between items-center text-sm sm:text-base">
+                <span class="text-slate-300 font-medium">Total Gastos:</span>
+                <span id="res-gasto-total" class="font-bold text-rose-300 text-lg">RD$ 32,000</span>
+              </div>
+              <div class="pt-4 border-t border-white/10 flex justify-between items-center">
+                <span class="text-base sm:text-lg font-bold text-white">Disponible para Ahorro:</span>
+                <span id="res-disponible" class="text-3xl sm:text-4xl font-display font-black text-emerald-400">RD$ 3,000</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2 font-bold">
+                <span class="text-slate-300">Porcentaje de Ahorro:</span>
+                <span id="res-pct-ahorro" class="text-emerald-400 font-black text-base">8.6%</span>
+              </div>
+              <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden p-0.5">
+                <div id="barra-ahorro" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 8.6%;"></div>
+              </div>
+            </div>
+
+            <div id="box-consejo" class="bg-white/10 border border-white/15 p-5 rounded-xl text-sm sm:text-base leading-relaxed text-slate-100">
+              <strong class="text-emerald-300 block mb-1.5 text-base">💡 Diagnóstico de Salud:</strong>
+              Estás logrando un margen positivo. Para crear estabilidad real en tu familia, separa ese monto al inicio de cada mes en una cuenta de ahorro formal o cooperativa antes de empezar a gastar.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: SIMULADOR DEL "SAN" Comunitario -->
+      <section id="san-Comunitario" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 text-indigo-700 text-sm font-extrabold uppercase tracking-wider mb-2">
+              <span>🤝 Módulo 2</span> &bull; <span>Tradición y Rueda Comunitario</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+              Simulador del "San" (Rueda de Ahorro Comunitario)
+            </h2>
+            <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+              ¿Juegas un San en el salón, colmado o taller? Descubre si tu número es una ventaja real o si estás asumiendo riesgo de perder tu dinero.
+            </p>
+          </div>
+
+          <button onclick="leerSan()" id="btn-tts-san" class="self-start md:self-center shrink-0 inline-flex items-center gap-2.5 bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-md transition">
+            <span id="icon-tts-san" class="text-lg">🔊</span> Escuchar Análisis del San
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-6 bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 space-y-6">
+            <div>
+              <div class="flex justify-between text-base font-extrabold text-slate-900 mb-2">
+                <span>Cuota por Quincena:</span>
+                <span id="label-san-cuota" class="text-indigo-900 font-display font-black text-xl">RD$ 1,500</span>
+              </div>
+              <input type="range" id="input-san-cuota" min="500" max="10000" step="500" value="1500" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-base font-extrabold text-slate-900 mb-2">
+                <span>Cantidad de Participantes:</span>
+                <span id="label-san-personas" class="text-indigo-900 font-display font-black text-xl">10 personas</span>
+              </div>
+              <input type="range" id="input-san-personas" min="4" max="20" step="1" value="10" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-base font-extrabold text-slate-900 mb-2">
+                <span>¿Qué Número te Toca a Ti?:</span>
+                <span id="label-san-numero" class="text-indigo-900 font-display font-black text-xl">Número 10 (El Último)</span>
+              </div>
+              <input type="range" id="input-san-numero" min="1" max="10" step="1" value="10" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            </div>
+
+            <div class="bg-indigo-50 border border-indigo-200 p-5 rounded-xl text-base text-indigo-950 font-bold flex justify-between items-center">
+              <span>Monto que cobra cada número:</span>
+              <span id="san-pozo-total" class="font-black text-indigo-950 font-display text-2xl">RD$ 15,000</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 bg-slate-900 text-white p-7 sm:p-9 rounded-2xl space-y-6">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <span class="text-xs uppercase font-extrabold text-slate-300">Evaluación de tu Número</span>
+              <span id="san-badge-riesgo" class="text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/30">Alto Riesgo de Impago</span>
+            </div>
+
+            <h4 id="san-titulo-diagnostico" class="text-xl sm:text-2xl font-black font-display text-white">
+              Número 10: Financiador Involuntario
+            </h4>
+
+            <p id="san-texto-diagnostico" class="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+              Al tocarte el último número, tú le prestas tu dinero gratis a los otros 9 participantes durante casi 5 meses. Si el organizador o algún participante se atrasa o se muda, tú asumes la pérdida total sin ganar un solo peso de interés.
+            </p>
+
+            <div class="bg-white/10 border border-white/15 p-5 rounded-xl text-sm sm:text-base space-y-2">
+              <strong class="text-emerald-300 block text-base font-bold">💡 Alternativa Segura (Cooperativa o Ahorro):</strong>
+              <p class="text-slate-200 leading-relaxed">
+                Al cabo de las 10 quincenas acumulas los mismos <strong id="san-coop-monto" class="text-white font-black">RD$ 15,000</strong> pero con <strong>respaldo legal protegido</strong>, sin riesgo de que nadie se quede con tu dinero y generando historial para tu crédito formal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: COMPARADOR: EL 20% MENSUAL VS CRÉDITO FORMAL -->
+      <section id="comparador" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 text-rose-700 text-sm font-extrabold uppercase tracking-wider mb-2">
+              <span>⚖️ Módulo 3</span> &bull; <span>Prevención de Usura</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+              El Peligro del Préstamo Informal ("El 20% Mensual")
+            </h2>
+            <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+              Compara en vivo cómo el 20% del barrio te quita el dinero de la comida versus una opción formal o cooperativa.
+            </p>
+          </div>
+
+          <button onclick="leerComparador()" id="btn-tts-comparador" class="self-start md:self-center shrink-0 inline-flex items-center gap-2.5 bg-rose-900 hover:bg-rose-800 text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-md transition">
+            <span id="icon-tts-comparador" class="text-lg">🔊</span> Escuchar Alerta de Deuda
+          </button>
+        </div>
+
+        <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 mb-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <div class="flex justify-between text-base font-extrabold text-slate-900 mb-2">
+              <span>Monto del Préstamo Solicitado:</span>
+              <span id="label-monto-prestamo" class="text-rose-900 font-display text-xl font-black">RD$ 10,000</span>
+            </div>
+            <input type="range" id="input-monto-prestamo" min="2000" max="50000" step="1000" value="10000" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-base font-extrabold text-slate-900 mb-2">
+              <span>Tiempo para Pagar (Meses):</span>
+              <span id="label-meses-prestamo" class="text-rose-900 font-display text-xl font-black">6 meses</span>
+            </div>
+            <input type="range" id="input-meses-prestamo" min="1" max="12" step="1" value="6" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-rose-50/80 border-2 border-rose-300 rounded-2xl p-6 sm:p-8 relative">
+            <div class="inline-block bg-rose-600 text-white text-xs uppercase font-black px-3 py-1 rounded-full mb-3 tracking-wider">
+              Trampa de Usura
+            </div>
+            <h4 class="font-display font-extrabold text-2xl text-rose-950 flex items-center gap-2">
+              <span>🔴</span> Prestamista Informal
+            </h4>
+            <p class="text-sm sm:text-base text-rose-900 mt-2 mb-6 font-medium">
+              Tasa Comunitario: <strong>20% mensual fijo</strong> (solo pagas intereses, el capital sigue intacto).
+            </p>
+
+            <div class="space-y-4 border-t border-rose-200 pt-5">
+              <div class="flex justify-between text-base">
+                <span class="text-rose-900 font-medium">Tasa Nominal Anual (TNA):</span>
+                <span class="font-black text-rose-800 text-lg">240% simple anual</span>
+              </div>
+              <div class="flex justify-between text-base">
+                <span class="text-rose-900 font-medium">Interés mensual (sin amortizar):</span>
+                <span id="res-interes-mensual-usura" class="font-extrabold text-rose-900 text-lg">RD$ 2,000</span>
+              </div>
+              <div class="flex justify-between text-base">
+                <span class="text-rose-900 font-medium">Total en solo intereses:</span>
+                <span id="res-intereses-totales-usura" class="font-black text-rose-700 text-2xl">RD$ 12,000</span>
+              </div>
+              <div class="flex justify-between items-center text-base pt-3 border-t border-rose-200">
+                <span class="font-black text-rose-950 text-lg">Devolución final total:</span>
+                <span id="res-total-pagar-usura" class="font-display font-black text-3xl sm:text-4xl text-rose-800">RD$ 22,000</span>
+              </div>
+              <p class="text-xs text-rose-800 bg-rose-100/80 p-3 rounded-lg border border-rose-200 mt-2">
+                ⚠️ <strong>El peligro:</strong> Pagas RD$ 2,000 cada mes, pero tu deuda no baja ni un solo peso. Al mes 6 sigues debiendo los RD$ 10,000 originales intactos.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50/80 border-2 border-emerald-300 rounded-2xl p-6 sm:p-8 relative">
+            <div class="inline-block bg-emerald-600 text-white text-xs uppercase font-black px-3 py-1 rounded-full mb-3 tracking-wider">
+              Opción Regulada
+            </div>
+            <h4 class="font-display font-extrabold text-2xl text-emerald-950 flex items-center gap-2">
+              <span>🟢</span> Microfinanzas / Cooperativa
+            </h4>
+            <p class="text-sm sm:text-base text-emerald-900 mt-2 mb-6 font-medium">
+              Tasa regulada: <strong>2% a 2.5% mensual sobre saldo</strong> con amortización de capital.
+            </p>
+
+            <div class="space-y-4 border-t border-emerald-200 pt-5">
+              <div class="flex justify-between text-base">
+                <span class="text-emerald-900 font-medium">Tasa Nominal Anual (TNA):</span>
+                <span class="font-black text-emerald-800 text-lg">30% sobre saldo</span>
+              </div>
+              <div class="flex justify-between text-base">
+                <span class="text-emerald-900 font-medium">Cuota mensual fija (capital + interés):</span>
+                <span id="res-cuota-mensual-formal" class="font-extrabold text-emerald-900 text-lg">RD$ 1,815</span>
+              </div>
+              <div class="flex justify-between text-base">
+                <span class="text-emerald-900 font-medium">Total en intereses acumulados:</span>
+                <span id="res-intereses-totales-formal" class="font-black text-emerald-700 text-2xl">RD$ 890</span>
+              </div>
+              <div class="flex justify-between items-center text-base pt-3 border-t border-emerald-200">
+                <span class="font-black text-emerald-950 text-lg">Devolución final total:</span>
+                <span id="res-total-pagar-formal" class="font-display font-black text-3xl sm:text-4xl text-emerald-800">RD$ 10,890</span>
+              </div>
+              <p class="text-xs text-emerald-800 bg-emerald-100/80 p-3 rounded-lg border border-emerald-200 mt-2">
+                ✅ <strong>La ventaja:</strong> Cada cuota incluye abono a capital (Sistema Francés). Al pagar tu última cuota del mes 6, <strong>la deuda queda 100% saldada</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA DE IMPACTO Y AHORRO NETO -->
+        <div class="mt-8 bg-gradient-to-r from-emerald-950 via-slate-900 to-brand-deep text-white p-6 sm:p-8 rounded-2xl border border-emerald-500/30 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="text-xs uppercase font-extrabold tracking-wider text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-400/30">
+              Diagnóstico Comparativo de Impacto
+            </span>
+            <h3 class="text-xl sm:text-3xl font-display font-extrabold text-white">
+              Dinero que proteges para tu familia: <span id="res-diferencia-ahorro" class="text-emerald-400 font-black">RD$ 11,110</span>
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Al optar por una entidad formal o cooperativa pagas un <strong id="res-pct-ahorro-interes" class="text-emerald-300 font-bold">92% menos de intereses</strong>. Con ese ahorro puedes cubrir compras del colmado, uniformes escolares o invertir en tu negocio.
+            </p>
+          </div>
+          <div class="shrink-0 text-center bg-white/10 p-5 rounded-2xl border border-white/20 min-w-[200px]">
+            <span class="block text-xs uppercase text-slate-300 font-extrabold tracking-wider mb-1">Comparación de Tasas</span>
+            <div class="text-2xl sm:text-3xl font-black text-rose-400 font-display">240% <span class="text-xs text-slate-300 font-normal">vs</span> 30%</div>
+            <span class="text-xs text-slate-300 block mt-1 font-semibold">TNA Usura vs Regulado</span>
+          </div>
+        </div>
+
+        <!-- NOTA METODOLÓGICA TÉCNICA (PARA EVALUADORES BANCARIOS Y RSE) -->
+        <div class="mt-6 bg-slate-100 dark:bg-slate-800/60 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-2.5">
+          <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
+            <span>📐</span> <span>Metodología Financiera & Fórmulas de Cálculo Aplicadas:</span>
+          </div>
+          <ul class="list-disc list-inside space-y-1.5 text-slate-600 dark:text-slate-400 leading-relaxed">
+            <li><strong>Préstamo Informal ("El 20%"):</strong> Basado en el esquema real Comunitario dominicano de tasa fija mensual simple ($I = C \times 20\%$). No existe amortización de capital durante el período contractual; el deudor abona únicamente intereses mensuales recurrentes y debe reintegrar el 100% del principal al término del plazo. Representa una Tasa Nominal Anual (TNA) del 240% simple (Tasa Efectiva Anualizada TEA &gt; 790%).</li>
+            <li><strong>Crédito Microfinanciero / Cooperativa:</strong> Modelado a una tasa de referencia del 2.5% mensual sobre saldo insoluto (30% TNA), calculada mediante el <strong>Sistema Francés de Amortización Progresiva</strong> ($\text{Cuota} = C \times \frac{r(1+r)^n}{(1+r)^n - 1}$), donde cada pago mensual reduce progresivamente el saldo de capital y los intereses correspondientes.</li>
+            <li><strong>Alineamiento Regulatorio:</strong> Criterios compatibles con las directrices de transparencia en costo de crédito y microfinanzas promovidas por la Superintendencia de Bancos (SB) de la República Dominicana.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: DETECTOR DE LA "CUOTITA" DE MUEBLERÍA -->
+      <section id="cuotitas" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 text-amber-700 text-sm font-extrabold uppercase tracking-wider mb-2">
+              <span>📺 Módulo 4</span> &bull; <span>Protección al Consumidor</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+              Detector del Costo Real de la "Cuotita" de Mueblería
+            </h2>
+            <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+              *"Llévese este televisor o nevera por solo RD$ 650 semanales"*. Descubre el sobrecosto oculto que pagas al terminar.
+            </p>
+          </div>
+
+          <button onclick="leerCuotita()" id="btn-tts-cuotita" class="self-start md:self-center shrink-0 inline-flex items-center gap-2.5 bg-amber-900 hover:bg-amber-800 text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-md transition">
+            <span id="icon-tts-cuotita" class="text-lg">🔊</span> Escuchar Costo Real
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-6 bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 space-y-5">
+            <div>
+              <label class="text-sm font-extrabold text-slate-900 uppercase tracking-wider block mb-2">Precio al Contado en Vitrina:</label>
+              <div class="relative">
+                <span class="absolute left-4 top-3 text-slate-500 font-black text-base">RD$</span>
+                <input type="number" id="cuota-precio-contado" value="16000" step="1000" class="w-full pl-14 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              </div>
+              <span class="text-xs sm:text-sm text-slate-500 mt-1 block">Ejemplo: Estufa, televisor, lavadora o abanico.</span>
+            </div>
+
+            <div>
+              <label class="text-sm font-extrabold text-slate-900 uppercase tracking-wider block mb-2">Cuota Semanal Prometida:</label>
+              <div class="relative">
+                <span class="absolute left-4 top-3 text-slate-500 font-black text-base">RD$</span>
+                <input type="number" id="cuota-pago-semanal" value="650" step="50" class="w-full pl-14 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              </div>
+            </div>
+
+            <div>
+              <label class="text-sm font-extrabold text-slate-900 uppercase tracking-wider block mb-2">Cantidad de Semanas del Contrato:</label>
+              <input type="number" id="cuota-total-semanas" value="52" min="10" max="104" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              <span class="text-xs sm:text-sm text-slate-500 mt-1 block">52 semanas = 1 año completo de pagos.</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 bg-gradient-to-br from-amber-950 to-slate-900 text-white p-7 sm:p-9 rounded-2xl space-y-6">
+            <span class="text-xs sm:text-sm uppercase font-extrabold text-amber-400 tracking-wider block">El Resultado Oculto</span>
+            
+            <div class="space-y-4">
+              <div class="flex justify-between items-center text-base sm:text-lg">
+                <span class="text-slate-300">Precio al contado:</span>
+                <span id="res-cuota-contado" class="font-bold text-slate-100">RD$ 16,000</span>
+              </div>
+              <div class="flex justify-between items-center text-base sm:text-lg">
+                <span class="text-slate-300">Total pagado en cuotitas:</span>
+                <span id="res-cuota-total-pagado" class="text-3xl font-display font-black text-amber-300">RD$ 33,800</span>
+              </div>
+              <div class="pt-4 border-t border-white/10 flex justify-between items-center text-base sm:text-lg">
+                <span class="text-rose-300 font-extrabold">Sobrecosto en intereses:</span>
+                <span id="res-cuota-sobrecosto" class="text-xl sm:text-2xl font-black text-rose-400">+RD$ 17,800 (+111%)</span>
+              </div>
+            </div>
+
+            <div class="bg-white/10 p-5 rounded-xl text-sm sm:text-base leading-relaxed text-slate-100">
+              ⚠️ <strong>En resumen:</strong> Por pagar en "cuotitas semanales", compraste <strong>un televisor para ti y le regalaste otro televisor idéntico a la tienda</strong> con los intereses cobrados.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: CAJA MICROEMPRESA -->
+      <section id="microcaja" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 text-brand-800 text-sm font-extrabold uppercase tracking-wider mb-2">
+              <span>🏪 Módulo 5</span> &bull; <span>Pequeños Negocios y Talleres</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+              Control de Caja: "No te comas el capital"
+            </h2>
+            <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+              Separa el costo de reposición de la mercancía de la ganancia para no quebrar el pequeño comercio.
+            </p>
+          </div>
+
+          <button onclick="leerCaja()" id="btn-tts-caja" class="self-start md:self-center shrink-0 inline-flex items-center gap-2.5 bg-slate-900 hover:bg-brand-900 text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-md transition">
+            <span id="icon-tts-caja" class="text-lg">🔊</span> Escuchar Regla de Caja
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-600 uppercase">1. Venta Bruta Semanal</span>
+            <div>
+              <label class="text-sm font-bold text-slate-800 block mb-1.5">Entrada total de caja en la semana:</label>
+              <div class="relative">
+                <span class="absolute left-4 top-2.5 text-slate-500 font-black text-base">RD$</span>
+                <input type="number" id="caja-venta-semanal" value="28000" step="500" class="w-full pl-14 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-600 uppercase">2. Costo de Reponer</span>
+            <div>
+              <label class="text-sm font-bold text-slate-800 block mb-1.5">Materia prima y surtido nuevo:</label>
+              <div class="relative">
+                <span class="absolute left-4 top-2.5 text-slate-500 font-black text-base">RD$</span>
+                <input type="number" id="caja-costo-mercancia" value="16500" step="500" class="w-full pl-14 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-600 uppercase">3. Gastos del Negocio</span>
+            <div>
+              <label class="text-sm font-bold text-slate-800 block mb-1.5">Gas, fundas, luz comercial, pasaje:</label>
+              <div class="relative">
+                <span class="absolute left-4 top-2.5 text-slate-500 font-black text-base">RD$</span>
+                <input type="number" id="caja-gastos-fijos" value="3500" step="100" class="w-full pl-14 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 bg-slate-900 text-white p-7 sm:p-9 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-400 uppercase tracking-wider block mb-2">Resultado Neto Semanal</span>
+            <h4 class="text-2xl sm:text-3xl font-display font-black text-white">
+              Ganancia Real Disponible: <span id="caja-ganancia-limpia" class="text-emerald-400">RD$ 8,000</span>
+            </h4>
+            <p class="text-sm sm:text-base text-slate-300 mt-2 font-medium">
+              Margen de ganancia limpia: <strong id="caja-pct-margen" class="text-white font-black">28.6%</strong> sobre ventas.
+            </p>
+          </div>
+
+          <div class="bg-white/10 p-5 rounded-xl border border-white/15 text-sm sm:text-base space-y-2.5 w-full md:w-auto">
+            <span class="text-emerald-300 font-extrabold block text-base mb-1">📋 Distribución Recomendada:</span>
+            <div class="flex justify-between gap-8 text-slate-200">
+              <span>Sueldo del emprendedor (70%):</span>
+              <strong id="caja-sueldo-propio" class="text-white font-black text-lg">RD$ 5,600</strong>
+            </div>
+            <div class="flex justify-between gap-8 text-slate-200">
+              <span>Fondo de reserva (30%):</span>
+              <strong id="caja-fondo-reserva" class="text-emerald-300 font-black text-lg">RD$ 2,400</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: METAS DE AHORRO -->
+      <section id="metas" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="max-w-3xl mb-8">
+          <div class="flex items-center gap-2 text-brand-600 text-sm font-extrabold uppercase tracking-wider mb-2">
+            <span>🎯 Módulo 6</span> &bull; <span>Planificación</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+            Calculadora de Metas de Ahorro Programado
+          </h2>
+          <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+            Elige qué meta deseas alcanzar y calcula exactamente cuánto necesitas guardar a la semana o al día sin desestabilizar tu casa.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-6 space-y-5">
+            <label class="text-sm font-extrabold text-slate-900 uppercase tracking-wider block">Metas Populares:</label>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <button onclick="setMetaPreset('Fondo de Emergencia', 20000, 16)" class="p-4 text-left border rounded-xl bg-slate-50 hover:bg-brand-50 hover:border-brand-600 transition">
+                <span class="font-black text-slate-900 block text-base">🛡️ Emergencia</span>
+                <span class="text-slate-600 text-xs sm:text-sm font-medium">RD$ 20,000 &bull; 4 meses</span>
+              </button>
+              <button onclick="setMetaPreset('Útiles Escolares', 12000, 10)" class="p-4 text-left border rounded-xl bg-slate-50 hover:bg-brand-50 hover:border-brand-600 transition">
+                <span class="font-black text-slate-900 block text-base">🎒 Útiles Escolares</span>
+                <span class="text-slate-600 text-xs sm:text-sm font-medium">RD$ 12,000 &bull; 10 sem.</span>
+              </button>
+              <button onclick="setMetaPreset('Reparación de Motor/Equipo', 15000, 8)" class="p-4 text-left border rounded-xl bg-slate-50 hover:bg-brand-50 hover:border-brand-600 transition">
+                <span class="font-black text-slate-900 block text-base">🛵 Reparar Motor</span>
+                <span class="text-slate-600 text-xs sm:text-sm font-medium">RD$ 15,000 &bull; 8 sem.</span>
+              </button>
+              <button onclick="setMetaPreset('Mejora del Hogar', 35000, 24)" class="p-4 text-left border rounded-xl bg-slate-50 hover:bg-brand-50 hover:border-brand-600 transition">
+                <span class="font-black text-slate-900 block text-base">🏡 Arreglo Casa</span>
+                <span class="text-slate-600 text-xs sm:text-sm font-medium">RD$ 35,000 &bull; 6 meses</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-5 pt-3">
+              <div>
+                <label class="text-xs sm:text-sm font-extrabold text-slate-700 block mb-1.5">Monto Objetivo (RD$):</label>
+                <input type="number" id="input-meta-monto" value="20000" step="500" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              </div>
+              <div>
+                <label class="text-xs sm:text-sm font-extrabold text-slate-700 block mb-1.5">Semanas para lograrlo:</label>
+                <input type="number" id="input-meta-semanas" value="16" min="1" max="52" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-lg font-black text-slate-900">
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 bg-brand-50 border border-brand-100 p-8 rounded-2xl text-center space-y-6">
+            <span class="text-xs sm:text-sm font-extrabold text-brand-900 uppercase tracking-wider block">Tu Plan de Aporte Sistemático</span>
+            
+            <div class="grid grid-cols-2 gap-5">
+              <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm">
+                <span class="text-xs sm:text-sm text-slate-600 font-bold block mb-1">Aporte Semanal:</span>
+                <span id="meta-aporte-semanal" class="text-2xl sm:text-3xl font-display font-black text-brand-900">RD$ 1,250</span>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm">
+                <span class="text-xs sm:text-sm text-slate-600 font-bold block mb-1">Guardar al Día (L-V):</span>
+                <span id="meta-aporte-diario" class="text-2xl sm:text-3xl font-display font-black text-emerald-600">RD$ 250</span>
+              </div>
+            </div>
+
+            <button onclick="tocarSonidoMoneda()" class="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black px-6 py-3 rounded-xl transition shadow-md">
+              <span>🔔</span> Probar Alarma Acústica
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7: TRIVIA INTERACTIVA -->
+      <section id="trivia" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="max-w-3xl mb-8">
+          <div class="flex items-center gap-2 text-indigo-700 text-sm font-extrabold uppercase tracking-wider mb-2">
+            <span>🧠 Módulo 7</span> &bull; <span>Trivia Dominicana</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+            Trivia de Salud Financiera
+          </h2>
+          <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+            Pon a prueba tus conocimientos sobre crédito formal, buró de crédito, el San y economía del hogar.
+          </p>
+        </div>
+
+        <div id="trivia-container" class="space-y-6 max-w-3xl"></div>
+
+        <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
+          <div class="text-base font-bold text-slate-800">
+            Puntaje actual: <span id="trivia-puntaje" class="text-emerald-600 font-black font-display text-2xl">0 / 5</span>
+          </div>
+          <button onclick="reiniciarTrivia()" class="text-sm font-extrabold text-slate-600 hover:text-slate-900 underline">
+            Reiniciar Preguntas
+          </button>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 8: CERTIFICADO DIDÁCTICO -->
+      <section id="diploma" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+        <div class="max-w-3xl mb-6">
+          <div class="flex items-center gap-2 text-emerald-700 text-sm font-extrabold uppercase tracking-wider mb-2">
+            <span>🎓 Módulo 8</span> &bull; <span>Acreditación</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+            Certificado Didáctico de Participación
+          </h2>
+          <p class="text-slate-600 mt-2 text-base sm:text-lg leading-relaxed">
+            Ingresa tu nombre para generar tu constancia de formación en cultura financiera comunitaria.
+          </p>
+        </div>
+
+        <div class="max-w-lg flex gap-3 mb-8">
+          <input type="text" id="nombre-estudiante" placeholder="Escribe tu nombre y apellido..." class="flex-1 px-5 py-3.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-bold focus:ring-2 focus:ring-brand-600">
+          <button onclick="actualizarDiploma()" class="bg-brand-800 hover:bg-brand-900 text-white text-base font-black px-6 py-3.5 rounded-xl shadow-md transition">
+            Actualizar
+          </button>
+        </div>
+
+        <div id="printable-certificate" class="max-w-3xl mx-auto bg-gradient-to-br from-slate-50 via-white to-brand-50/40 p-8 sm:p-12 rounded-2xl border-4 border-double border-brand-900 shadow-lg text-center relative overflow-hidden">
+          <div class="text-xs sm:text-sm uppercase tracking-widest text-slate-500 font-extrabold mb-3">República Dominicana &bull; Iniciativa Social Independiente</div>
+          <h3 class="font-display font-black text-2xl sm:text-4xl text-brand-deep tracking-tight">
+            CERTIFICADO DE APROVECHAMIENTO
+          </h3>
+          <p class="text-sm text-slate-600 mt-2 uppercase font-bold tracking-wider">En Inclusión & Salud Financiera Comunitaria</p>
+
+          <div class="my-8">
+            <p class="text-sm text-slate-500 mb-1 font-medium">Se certifica que:</p>
+            <span id="diploma-nombre" class="font-display font-black text-3xl sm:text-5xl text-slate-900 border-b-4 border-emerald-600 pb-2 inline-block min-w-[280px]">
+              Participante Destacado
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto leading-relaxed font-medium">
+            Ha completado satisfactoriamente los módulos de presupuesto familiar popular, análisis del San, prevención del sobreendeudamiento informal y control de caja para microemprendedores comunitarios.
+          </p>
+
+          <div class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm text-slate-600 gap-4 font-semibold">
+            <div>
+              <span class="block font-black text-slate-900 text-base">FinanzaEduca RD</span>
+              <span>Validación Simbólica &bull; Ley 122-05</span>
+            </div>
+            <div class="font-mono text-xs text-slate-500">
+              Folio: FEDU-2026-9812
+            </div>
+            <div>
+              <span class="block font-black text-slate-900 text-base">Fecha de Emisión</span>
+              <span>Noviembre 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <button onclick="window.print()" class="inline-flex items-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white font-black text-base px-8 py-4 rounded-xl shadow-lg transition">
+            <span class="text-lg">🖨️</span> Imprimir o Guardar en PDF
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-950 text-slate-400 py-14 px-4 sm:px-6 lg:px-8 border-t border-slate-800 mt-20">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 text-sm leading-relaxed">
+        <div class="md:col-span-5 space-y-4">
+          <span class="font-display font-black text-xl text-white flex items-center gap-2">
+            FinanzaEduca <span class="text-emerald-400">RD</span>
+          </span>
+          <p class="text-slate-300">
+            Herramienta pedagógica desarrollada a título individual por un programador dominicano independiente. Diseñada con propósitos exclusivamente educativos para democratizar el conocimiento financiero popular y prevenir el sobreendeudamiento en la República Dominicana.
+          </p>
+          <p class="text-slate-500 text-xs">
+            Enmarcada conceptualmente en los principios de libre acceso y promoción social de la <strong>Ley 122-05</strong> sobre Regulación y Fomento de las ASFL.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <span class="font-black text-white uppercase tracking-wider block mb-2 text-sm">Seguridad & Asistencia</span>
+          <ul class="space-y-2 text-slate-300 font-medium">
+            <li>🔒 100% Gratuito y de Libre Consulta</li>
+            <li>🔊 Asistencia por voz (TTS) para inclusión total</li>
+            <li>🛡️ Cero recolección de contraseñas bancarias</li>
+            <li>📱 Letra grande y apto para celulares populares</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-4">
+          <span class="font-black text-white uppercase tracking-wider block mb-2 text-sm">Contacto del Desarrollador</span>
+          <p class="text-slate-200">
+            <strong class="text-white text-base">Enmanuel Alejandro Domínguez</strong><br>
+            Santo Domingo, República Dominicana<br>
+            📞 <a href="tel:+18298126583" class="hover:text-emerald-400 text-emerald-300 font-bold">+1 829-812-6583</a> &bull; 
+            ✉️ <a href="mailto:enmandom@gmail.com" class="hover:text-emerald-400 text-emerald-300 font-bold">enmandom@gmail.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500 font-medium">
+        FinanzaEduca RD &copy; 2026 — Proyecto de Interés Social y Educación Abierta.
+      </div>
+    
+    <!-- ================= CINTILLO INSTITUCIONAL DE PATROCINIO Y APOYO ================= -->
+    <div class="my-10 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-700/80 shadow-2xl max-w-4xl mx-auto text-xs">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
+        <div>
+          <span class="text-amber-400 font-bold uppercase tracking-wider text-[11px]">🌱 Iniciativa Social Abierta</span>
+          <h4 class="text-base sm:text-lg font-bold text-white mt-0.5">Espacio para Adopción y Auspicio Institucional RSE</h4>
+        </div>
+        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full font-semibold text-[11px]">Bienes Públicos Digitales</span>
+      </div>
+      <p class="text-slate-300 leading-relaxed mb-5">
+        Esta plataforma interactiva fue desarrollada de manera independiente por el programador dominicano <strong>Enmanuel Domínguez</strong> (autor de la app nativa <em>Gestura: Guía No Verbal</em> en Google Play Store). Está concebida para operar 100% libre de anuncios comerciales y de acceso gratuito para sectores comunitarios.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-200">
+        <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700">
+          <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1.5">🇩🇴 Donación / Patrocinio Local (RD)</span>
+          <div class="font-bold text-slate-100 text-sm">Banco Popular Dominicano</div>
+          <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-700/60">
+            <span class="font-mono text-emerald-400 font-bold text-sm bg-slate-900 px-2 py-0.5 rounded">Cta: 779640564</span>
+            <span class="text-xs text-slate-300">Enmanuel Domínguez</span>
+          </div>
+        </div>
+        <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between">
+          <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1.5">🌐 Donación Internacional</span>
+          <a href="https://www.paypal.com/paypalme/enmandom" target="_blank" rel="noopener noreferrer" class="w-full bg-[#0070BA] hover:bg-[#005ea6] text-white font-bold py-2 px-3 rounded-xl text-center transition flex items-center justify-center gap-2 shadow">
+            <span>💳</span> <span>Aportar vía PayPal.Me</span>
+          </a>
+        </div>
+      </div>
+      <div class="mt-5 pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center text-[11px] text-slate-400 gap-2">
+        <span>Contacto directo: <a href="mailto:enmandom@gmail.com" class="text-emerald-400 underline font-semibold">enmandom@gmail.com</a></span>
+        <a href="https://play.google.com/store/apps/details?id=com.enmanuelapps.gestura" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white underline font-medium">Ver credencial Gestura en Google Play →</a>
+      </div>
+    </div>
+
+  </footer>
+
+  </div><!-- FIN main-web-wrapper -->
+
+  <!-- LÓGICA EN JAVASCRIPT CON SIMULADOR MULTI-DISPOSITIVO, TTS Y SELECTOR DE LETRA -->
+  <script>
+    const formatoRD = new Intl.NumberFormat('es-DO', {
+      style: 'currency',
+      currency: 'DOP',
+      maximumFractionDigits: 0
+    });
+
+    // --- LOGICA DEL SIMULADOR MULTI-DISPOSITIVO EN ESCRITORIO ---
+    function cambiarVistaDemo(tipo) {
+      if (window.self !== window.top) return;
+
+      const mainWrapper = document.getElementById('main-web-wrapper');
+      const stage = document.getElementById('simulador-stage');
+      const frameContainer = document.getElementById('simulador-frame-container');
+      const statusBar = document.getElementById('simulador-phone-status-bar');
+      const homeBar = document.getElementById('simulador-phone-home-bar');
+      const iframe = document.getElementById('simulador-iframe');
+      const label = document.getElementById('label-demo-resolucion');
+
+      const btnMobile = document.getElementById('btn-demo-mobile');
+      const btnTablet = document.getElementById('btn-demo-tablet');
+      const btnDesktop = document.getElementById('btn-demo-desktop');
+
+      [btnMobile, btnTablet, btnDesktop].forEach(b => {
+        if (b) b.className = 'px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-slate-300 hover:text-white transition-all font-semibold text-xs';
+      });
+
+      if (tipo === 'desktop') {
+        stage.classList.add('hidden');
+        stage.classList.remove('flex');
+        mainWrapper.classList.remove('hidden');
+        if (label) label.innerText = '100% Pantalla Completa';
+        btnDesktop.className = 'px-3 py-1.5 rounded-lg flex items-center gap-1.5 bg-emerald-500 text-slate-950 font-bold transition-all shadow text-xs';
+        document.body.style.backgroundColor = '';
+      } else {
+        mainWrapper.classList.add('hidden');
+        stage.classList.remove('hidden');
+        stage.classList.add('flex');
+        document.body.style.backgroundColor = '#0a192f';
+
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        if (!iframe.src || iframe.src === 'about:blank' || !iframe.src.includes('embed=1')) {
+          iframe.src = baseUrl + '?embed=1';
+        }
+
+        if (tipo === 'mobile') {
+          frameContainer.className = 'phone-bezel relative bg-black overflow-hidden flex flex-col shadow-2xl transition-all duration-300';
+          frameContainer.style.width = '390px';
+          frameContainer.style.height = '820px';
+          statusBar.style.display = 'flex';
+          homeBar.style.display = 'flex';
+          if (label) label.innerText = '390 × 820 px (Smartphone)';
+          btnMobile.className = 'px-3 py-1.5 rounded-lg flex items-center gap-1.5 bg-emerald-500 text-slate-950 font-bold transition-all shadow text-xs';
+        } else if (tipo === 'tablet') {
+          frameContainer.className = 'tablet-bezel relative bg-black overflow-hidden flex flex-col shadow-2xl transition-all duration-300';
+          frameContainer.style.width = '768px';
+          frameContainer.style.height = '900px';
+          statusBar.style.display = 'none';
+          homeBar.style.display = 'none';
+          if (label) label.innerText = '768 × 900 px (Tablet / iPad)';
+          btnTablet.className = 'px-3 py-1.5 rounded-lg flex items-center gap-1.5 bg-emerald-500 text-slate-950 font-bold transition-all shadow text-xs';
+        }
+      }
+    }
+
+    // Si está embebido en iframe, ocultar barra superior de simulación
+    if (window.location.search.includes('embed=1') || window.self !== window.top) {
+      const demoBar = document.getElementById('demo-device-bar');
+      if (demoBar) demoBar.style.display = 'none';
+      const mainHeader = document.querySelector('header');
+      if (mainHeader) mainHeader.style.top = '0';
+    }
+
+    // --- ACCESIBILIDAD: CAMBIAR TAMAÑO DE LETRA BASE ---
+    function cambiarTamanoLetra(pixels) {
+      document.getElementById('html-root').style.fontSize = pixels + 'px';
+      
+      const bNormal = document.getElementById('btn-font-normal');
+      const bGrande = document.getElementById('btn-font-grande');
+      const bExtra = document.getElementById('btn-font-extragrande');
+
+      bNormal.className = "px-2.5 py-1 rounded-lg text-xs font-bold " + (pixels === 15 ? "bg-emerald-600 text-white" : "bg-white/20 text-white hover:bg-white/30");
+      bGrande.className = "px-2.5 py-1 rounded-lg text-sm font-black " + (pixels === 17.5 ? "bg-emerald-600 text-white" : "bg-white/20 text-white hover:bg-white/30");
+      bExtra.className = "px-2.5 py-1 rounded-lg text-base font-black " + (pixels === 20 ? "bg-emerald-600 text-white" : "bg-white/20 text-white hover:bg-white/30");
+
+      tocarSonidoMoneda();
+    }
+
+    // --- ACCESIBILIDAD: MODO OSCURO / MODO CLARO ---
+    function aplicarTema(esOscuro) {
+      const root = document.getElementById('html-root');
+      const icon = document.getElementById('dark-icon');
+      const text = document.getElementById('dark-text');
+      const btn = document.getElementById('btn-toggle-dark');
+
+      if (esOscuro) {
+        root.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+        if (text) text.textContent = 'Claro';
+        if (btn) btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/25 text-amber-300 hover:bg-amber-500/35 border border-amber-400/40 font-bold text-xs transition shadow-sm';
+        localStorage.setItem('finanzaeduca_theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+        if (text) text.textContent = 'Oscuro';
+        if (btn) btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs transition shadow-sm';
+        localStorage.setItem('finanzaeduca_theme', 'light');
+      }
+
+      // Sincronizar el simulador de móvil si está cargado
+      try {
+        const iframe = document.getElementById('simulador-iframe');
+        if (iframe && iframe.contentDocument) {
+          if (esOscuro) {
+            iframe.contentDocument.documentElement.classList.add('dark');
+          } else {
+            iframe.contentDocument.documentElement.classList.remove('dark');
+          }
+        }
+      } catch (e) {}
+    }
+
+    function toggleTemaOscuro() {
+      const root = document.getElementById('html-root');
+      const esOscuro = !root.classList.contains('dark');
+      aplicarTema(esOscuro);
+      tocarSonidoMoneda();
+    }
+
+    // Cargar preferencia guardada o respetar modo nocturno del sistema
+    const temaPrevio = localStorage.getItem('finanzaeduca_theme');
+    if (temaPrevio === 'dark' || (!temaPrevio && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      aplicarTema(true);
+    }
+
+    // --- SINTETIZADOR DE AUDIO WEB (TONOS Y MONEDAS) ---
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function tocarSonidoMoneda() {
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(987.77, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(1318.51, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) {
+        console.warn('Audio Web no soportado');
+      }
+    }
+
+    // --- MOTOR DE TEXT-TO-SPEECH (TTS) NATIVO ---
+    let ttsBotonActivo = null;
+
+    function hablarTexto(texto, btnId, iconId) {
+      if (!('speechSynthesis' in window)) {
+        alert('Tu navegador no soporta síntesis de voz automática.');
+        return;
+      }
+
+      const btn = document.getElementById(btnId);
+      const icon = document.getElementById(iconId);
+
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        if (ttsBotonActivo) {
+          ttsBotonActivo.btn.classList.remove('tts-active');
+          ttsBotonActivo.icon.textContent = '🔊';
+        }
+        if (ttsBotonActivo && ttsBotonActivo.btn === btn) {
+          ttsBotonActivo = null;
+          return;
+        }
+      }
+
+      const utterance = new SpeechSynthesisUtterance(texto);
+      utterance.lang = 'es-DO';
+      utterance.rate = 0.96;
+
+      const voces = window.speechSynthesis.getVoices();
+      const vozEs = voces.find(v => v.lang.startsWith('es'));
+      if (vozEs) utterance.voice = vozEs;
+
+      btn.classList.add('tts-active');
+      icon.textContent = '⏹️';
+      ttsBotonActivo = { btn, icon };
+
+      utterance.onend = () => {
+        btn.classList.remove('tts-active');
+        icon.textContent = '🔊';
+        ttsBotonActivo = null;
+      };
+
+      utterance.onerror = () => {
+        btn.classList.remove('tts-active');
+        icon.textContent = '🔊';
+        ttsBotonActivo = null;
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function leerIntro() {
+      const texto = "Bienvenido a FinanzaEduca República Dominicana. Esta es una plataforma educativa gratuita diseñada para ayudarte a organizar el dinero de tu hogar, entender los riesgos del San, evitar los préstamos usurarios al veinte por ciento mensual y proteger la ganancia de tu colmado o pequeño negocio. Puedes pulsar el botón de audio en cada sección para escuchar las explicaciones en cualquier momento.";
+      hablarTexto(texto, 'btn-tts-intro', 'icon-tts-intro');
+    }
+
+    // --- MÓDULO 1: PRESUPUESTO FAMILIAR ---
+    const inputIngreso = document.getElementById('input-ingreso');
+    const labelIngreso = document.getElementById('label-ingreso');
+    const gastoInputs = [
+      { id: 'gasto-comida', label: 'label-gasto-comida' },
+      { id: 'gasto-vivienda', label: 'label-gasto-vivienda' },
+      { id: 'gasto-transporte', label: 'label-gasto-transporte' },
+      { id: 'gasto-servicios', label: 'label-gasto-servicios' },
+      { id: 'gasto-telecom', label: 'label-gasto-telecom' },
+      { id: 'gasto-salud', label: 'label-gasto-salud' }
+    ];
+
+    let estadoPresupuestoTexto = "";
+
+    function calcularPresupuesto() {
+      const ingreso = parseFloat(inputIngreso.value);
+      labelIngreso.textContent = formatoRD.format(ingreso);
+
+      let totalGastos = 0;
+      gastoInputs.forEach(item => {
+        const input = document.getElementById(item.id);
+        const val = parseFloat(input.value);
+        document.getElementById(item.label).textContent = formatoRD.format(val);
+        totalGastos += val;
+      });
+
+      const disponible = ingreso - totalGastos;
+      const pctAhorro = (disponible / ingreso) * 100;
+
+      document.getElementById('res-ingreso-total').textContent = formatoRD.format(ingreso);
+      document.getElementById('res-gasto-total').textContent = formatoRD.format(totalGastos);
+      document.getElementById('res-disponible').textContent = formatoRD.format(disponible);
+
+      const tagEstado = document.getElementById('tag-estado-salud');
+      const boxConsejo = document.getElementById('box-consejo');
+      const resPct = document.getElementById('res-pct-ahorro');
+      const barraAhorro = document.getElementById('barra-ahorro');
+
+      if (disponible > 0) {
+        resPct.textContent = pctAhorro.toFixed(1) + '%';
+        barraAhorro.style.width = Math.min(Math.max(pctAhorro, 5), 100) + '%';
+        barraAhorro.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+
+        if (pctAhorro >= 10) {
+          tagEstado.textContent = 'Saludable (+10%)';
+          tagEstado.className = 'text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+          boxConsejo.innerHTML = '<strong class="text-emerald-300 block mb-1 text-base">💡 Diagnóstico Excelente:</strong> Tu capacidad de ahorro supera el 10%. Te sugerimos separar ese monto al inicio de cada mes en una cuenta de ahorro formal o cooperativa para crear tu fondo de emergencia de 3 meses.';
+          estadoPresupuestoTexto = `Diagnóstico de presupuesto: Tu ingreso mensual es de ${formatoRD.format(ingreso)} y tus gastos suman ${formatoRD.format(totalGastos)}. Te queda un disponible para ahorro de ${formatoRD.format(disponible)}, equivalente a un ${pctAhorro.toFixed(1)} por ciento. Excelente manejo. Te recomendamos separar ese dinero antes de gastar para tu fondo de emergencia.`;
+        } else {
+          tagEstado.textContent = 'Ajustado (0-10%)';
+          tagEstado.className = 'text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+          boxConsejo.innerHTML = '<strong class="text-amber-300 block mb-1 text-base">⚠️ Margen Estrecho:</strong> Estás en positivo, pero cualquier imprevisto de salud o arreglo puede dejarte en números rojos. Revisa compras hormiga en colmado o planes de celular.';
+          estadoPresupuestoTexto = `Diagnóstico de presupuesto: Tu ingreso mensual es de ${formatoRD.format(ingreso)} y tus gastos suman ${formatoRD.format(totalGastos)}. Tu margen de ahorro es de solo ${formatoRD.format(disponible)}, equivalente a un ${pctAhorro.toFixed(1)} por ciento. Estás muy ajustado; cualquier imprevisto médico o avería puede hacerte caer en deudas.`;
+        }
+      } else {
+        resPct.textContent = '0% (Déficit)';
+        barraAhorro.style.width = '100%';
+        barraAhorro.className = 'h-full bg-rose-600 rounded-full transition-all duration-300';
+        tagEstado.textContent = 'Sobreendeudado';
+        tagEstado.className = 'text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/30';
+        boxConsejo.innerHTML = '<strong class="text-rose-300 block mb-1 text-base">🚨 Alerta de Déficit:</strong> Estás gastando ' + formatoRD.format(Math.abs(disponible)) + ' más de lo que ingresas al mes. Este desbalance suele cubrirse con préstamos informales que agravan la situación. Es urgente recortar gastos secundarios.';
+        estadoPresupuestoTexto = `Alerta urgente de presupuesto: Estás gastando ${formatoRD.format(Math.abs(disponible))} más de lo que ganas al mes. Estás en déficit. No cubras este faltante con préstamos del barrio al veinte por ciento, porque agravarás la crisis. Revisa de inmediato los gastos en colmado y servicios.`;
+      }
+    }
+
+    function leerPresupuesto() {
+      hablarTexto(estadoPresupuestoTexto, 'btn-tts-presupuesto', 'icon-tts-presupuesto');
+    }
+
+    inputIngreso.addEventListener('input', calcularPresupuesto);
+    gastoInputs.forEach(item => {
+      document.getElementById(item.id).addEventListener('input', calcularPresupuesto);
+    });
+
+    // --- MÓDULO 2: SIMULADOR DEL SAN ---
+    const inputSanCuota = document.getElementById('input-san-cuota');
+    const inputSanPersonas = document.getElementById('input-san-personas');
+    const inputSanNumero = document.getElementById('input-san-numero');
+    let textoSanAudio = "";
+
+    function calcularSan() {
+      const cuota = parseFloat(inputSanCuota.value);
+      const personas = parseInt(inputSanPersonas.value);
+      
+      inputSanNumero.max = personas;
+      if (parseInt(inputSanNumero.value) > personas) {
+        inputSanNumero.value = personas;
+      }
+      const miNumero = parseInt(inputSanNumero.value);
+
+      document.getElementById('label-san-cuota').textContent = formatoRD.format(cuota);
+      document.getElementById('label-san-personas').textContent = `${personas} personas`;
+      
+      let txtNum = `Número ${miNumero}`;
+      if (miNumero === 1) txtNum += " (El Primero)";
+      else if (miNumero === personas) txtNum += " (El Último)";
+      document.getElementById('label-san-numero').textContent = txtNum;
+
+      const totalPozo = cuota * personas;
+      document.getElementById('san-pozo-total').textContent = formatoRD.format(totalPozo);
+      document.getElementById('san-coop-monto').textContent = formatoRD.format(totalPozo);
+
+      const badge = document.getElementById('san-badge-riesgo');
+      const titulo = document.getElementById('san-titulo-diagnostico');
+      const desc = document.getElementById('san-texto-diagnostico');
+
+      if (miNumero <= 2) {
+        badge.textContent = "Préstamo a Tasa 0%";
+        badge.className = "text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+        titulo.textContent = `Número ${miNumero}: Adelanto sin Intereses`;
+        desc.textContent = `Al recibir los primeros números, cobras los ${formatoRD.format(totalPozo)} por adelantado. Es como un préstamo al 0% de interés. Pero recuerda tu compromiso moral: debes seguir pagando puntualmente las ${personas - miNumero} quincenas restantes hasta el final.`;
+        textoSanAudio = `Evaluación del San: Al tener el número ${miNumero}, recibes ${formatoRD.format(totalPozo)} de inmediato. Te beneficia porque es dinero adelantado sin intereses, pero debes asegurarte de pagar puntualmente todas las quincenas que quedan para no perjudicar a tus vecinos.`;
+      } else if (miNumero >= personas - 1) {
+        badge.textContent = "Alto Riesgo de Impago";
+        badge.className = "text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/30";
+        titulo.textContent = `Número ${miNumero}: Financiador Involuntario`;
+        desc.textContent = `Al tocarte uno de los últimos números, tú le prestas tu dinero gratis a los demás durante casi ${Math.round(personas / 2)} meses. Si alguien del grupo se atrasa, se queda sin trabajo o se muda, tú eres el que asume la pérdida total sin haber ganado un solo peso de interés.`;
+        textoSanAudio = `Alerta sobre tu número del San: Al tener el número ${miNumero}, que es de los últimos, le estás prestando tu dinero gratis a los demás durante meses. Asumes todo el riesgo si alguien queda mal. Te convendría mucho más ahorrar esa misma cuota en una cooperativa o banco donde tu dinero esté legalmente seguro y gane dividendos.`;
+      } else {
+        badge.textContent = "Ahorro Forzado Neutro";
+        badge.className = "text-xs sm:text-sm px-3.5 py-1 rounded-full font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/30";
+        titulo.textContent = `Número ${miNumero}: Ahorro sin Rendimiento`;
+        desc.textContent = `Estás a mitad del ciclo. El San te sirve como disciplina obligatoria para no gastar el dinero, pero no te genera ninguna ganancia y dependes totalmente de la seriedad de quien 'lleva el San'.`;
+        textoSanAudio = `Evaluación del San: Tu número ${miNumero} está en la mitad. Funciona como una hucha forzosa, pero recuerda que el dinero no gana intereses y dependes de la honestidad del organizador.`;
+      }
+    }
+
+    function leerSan() {
+      hablarTexto(textoSanAudio, 'btn-tts-san', 'icon-tts-san');
+    }
+
+    inputSanCuota.addEventListener('input', calcularSan);
+    inputSanPersonas.addEventListener('input', calcularSan);
+    inputSanNumero.addEventListener('input', calcularSan);
+
+    // --- MÓDULO 3: COMPARADOR 20% ---
+    const inputMontoPrestamo = document.getElementById('input-monto-prestamo');
+    const inputMesesPrestamo = document.getElementById('input-meses-prestamo');
+    let textoComparadorAudio = "";
+
+    function calcularComparadorDeuda() {
+      const monto = parseFloat(inputMontoPrestamo.value);
+      const meses = parseInt(inputMesesPrestamo.value);
+
+      document.getElementById('label-monto-prestamo').textContent = formatoRD.format(monto);
+      document.getElementById('label-meses-prestamo').textContent = meses + (meses === 1 ? ' mes' : ' meses');
+
+      const interesMensualUsura = monto * 0.20;
+      const interesesTotalesUsura = interesMensualUsura * meses;
+      const totalPagarUsura = monto + interesesTotalesUsura;
+
+      document.getElementById('res-interes-mensual-usura').textContent = formatoRD.format(interesMensualUsura);
+      document.getElementById('res-intereses-totales-usura').textContent = formatoRD.format(interesesTotalesUsura);
+      document.getElementById('res-total-pagar-usura').textContent = formatoRD.format(totalPagarUsura);
+
+      const tasaMensual = 0.025;
+      let cuotaFormal = 0;
+      let totalFormal = 0;
+      let interesesFormal = 0;
+
+      if (meses === 1) {
+        interesesFormal = monto * tasaMensual;
+        totalFormal = monto + interesesFormal;
+        cuotaFormal = totalFormal;
+      } else {
+        cuotaFormal = monto * (tasaMensual * Math.pow(1 + tasaMensual, meses)) / (Math.pow(1 + tasaMensual, meses) - 1);
+        totalFormal = cuotaFormal * meses;
+        interesesFormal = totalFormal - monto;
+      }
+
+      document.getElementById('res-cuota-mensual-formal').textContent = formatoRD.format(cuotaFormal);
+      document.getElementById('res-intereses-totales-formal').textContent = formatoRD.format(interesesFormal);
+      document.getElementById('res-total-pagar-formal').textContent = formatoRD.format(totalFormal);
+
+      const diferencia = totalPagarUsura - totalFormal;
+      const pctAhorroIntereses = (1 - (interesesFormal / interesesTotalesUsura)) * 100;
+
+      const elDiff = document.getElementById('res-diferencia-ahorro');
+      const elPct = document.getElementById('res-pct-ahorro-interes');
+      if (elDiff) elDiff.textContent = formatoRD.format(diferencia);
+      if (elPct) elPct.textContent = `${pctAhorroIntereses.toFixed(0)}% menos de intereses`;
+
+      textoComparadorAudio = `Atención sobre el préstamo de ${formatoRD.format(monto)} a ${meses} meses. Si lo tomas con un prestamista del barrio al veinte por ciento mensual, vas a pagar ${formatoRD.format(interesesTotalesUsura)} solo de intereses, para un total de ${formatoRD.format(totalPagarUsura)}. En cambio, en una cooperativa o entidad regulada pagarías solo ${formatoRD.format(interesesFormal)} de intereses con amortización de capital. Te estás ahorrando ${formatoRD.format(diferencia)} pesos. No caigas en la trampa del veinte por ciento.`;
+    }
+
+    function leerComparador() {
+      hablarTexto(textoComparadorAudio, 'btn-tts-comparador', 'icon-tts-comparador');
+    }
+
+    inputMontoPrestamo.addEventListener('input', calcularComparadorDeuda);
+    inputMesesPrestamo.addEventListener('input', calcularComparadorDeuda);
+
+    // --- MÓDULO 4: CUOTITAS DE MUEBLERÍA ---
+    const inputCuotaContado = document.getElementById('cuota-precio-contado');
+    const inputCuotaSemanal = document.getElementById('cuota-pago-semanal');
+    const inputCuotaSemanas = document.getElementById('cuota-total-semanas');
+    let textoCuotitaAudio = "";
+
+    function calcularCuotitas() {
+      const contado = parseFloat(inputCuotaContado.value) || 0;
+      const semanal = parseFloat(inputCuotaSemanal.value) || 0;
+      const semanas = parseInt(inputCuotaSemanas.value) || 1;
+
+      const totalPagado = semanal * semanas;
+      const sobrecosto = totalPagado - contado;
+      const pctSobrecosto = contado > 0 ? (sobrecosto / contado) * 100 : 0;
+
+      document.getElementById('res-cuota-contado').textContent = formatoRD.format(contado);
+      document.getElementById('res-cuota-total-pagado').textContent = formatoRD.format(totalPagado);
+      document.getElementById('res-cuota-sobrecosto').textContent = `+${formatoRD.format(sobrecosto)} (+${pctSobrecosto.toFixed(0)}%)`;
+
+      textoCuotitaAudio = `Atención al comprar en cuotitas. El artículo al contado cuesta ${formatoRD.format(contado)}. Al pagar ${formatoRD.format(semanal)} durante ${semanas} semanas, terminarás pagando ${formatoRD.format(totalPagado)}. Estás pagando un sobrecosto de ${formatoRD.format(sobrecosto)}, es decir, un ${pctSobrecosto.toFixed(0)} por ciento más de su valor real. Es preferible ahorrar varias semanas y comprarlo al contado.`;
+    }
+
+    function leerCuotita() {
+      hablarTexto(textoCuotitaAudio, 'btn-tts-cuotita', 'icon-tts-cuotita');
+    }
+
+    inputCuotaContado.addEventListener('input', calcularCuotitas);
+    inputCuotaSemanal.addEventListener('input', calcularCuotitas);
+    inputCuotaSemanas.addEventListener('input', calcularCuotitas);
+
+    // --- MÓDULO 5: CAJA MICROEMPRESA ---
+    const inputCajaVenta = document.getElementById('caja-venta-semanal');
+    const inputCajaCosto = document.getElementById('caja-costo-mercancia');
+    const inputCajaGastos = document.getElementById('caja-gastos-fijos');
+    let textoCajaAudio = "";
+
+    function calcularCaja() {
+      const venta = parseFloat(inputCajaVenta.value) || 0;
+      const costo = parseFloat(inputCajaCosto.value) || 0;
+      const gastos = parseFloat(inputCajaGastos.value) || 0;
+
+      const gananciaLimpia = venta - (costo + gastos);
+      const margenPct = venta > 0 ? (gananciaLimpia / venta) * 100 : 0;
+
+      document.getElementById('caja-ganancia-limpia').textContent = formatoRD.format(gananciaLimpia);
+      document.getElementById('caja-pct-margen').textContent = margenPct.toFixed(1) + '%';
+
+      const sueldo = Math.max(gananciaLimpia * 0.7, 0);
+      const fondo = Math.max(gananciaLimpia * 0.3, 0);
+
+      document.getElementById('caja-sueldo-propio').textContent = formatoRD.format(sueldo);
+      document.getElementById('caja-fondo-reserva').textContent = formatoRD.format(fondo);
+
+      textoCajaAudio = `Regla de oro para tu negocio: De tus ventas semanales de ${formatoRD.format(venta)}, debes apartar inmediatamente ${formatoRD.format(costo)} para reponer mercancía. Ese dinero no se toca para la comida ni la casa. Tu ganancia limpia real es de ${formatoRD.format(gananciaLimpia)}. Asigna ${formatoRD.format(sueldo)} como tu sueldo y guarda ${formatoRD.format(fondo)} para el fondo del negocio.`;
+    }
+
+    function leerCaja() {
+      hablarTexto(textoCajaAudio, 'btn-tts-caja', 'icon-tts-caja');
+    }
+
+    inputCajaVenta.addEventListener('input', calcularCaja);
+    inputCajaCosto.addEventListener('input', calcularCaja);
+    inputCajaGastos.addEventListener('input', calcularCaja);
+
+    // --- MÓDULO 6: METAS DE AHORRO ---
+    const inputMetaMonto = document.getElementById('input-meta-monto');
+    const inputMetaSemanas = document.getElementById('input-meta-semanas');
+
+    function setMetaPreset(nombre, monto, semanas) {
+      inputMetaMonto.value = monto;
+      inputMetaSemanas.value = semanas;
+      calcularMetaAhorro();
+      tocarSonidoMoneda();
+    }
+
+    function calcularMetaAhorro() {
+      const monto = parseFloat(inputMetaMonto.value) || 0;
+      const semanas = Math.max(parseInt(inputMetaSemanas.value) || 1, 1);
+
+      const aporteSemanal = monto / semanas;
+      const aporteDiario = aporteSemanal / 5;
+
+      document.getElementById('meta-aporte-semanal').textContent = formatoRD.format(aporteSemanal);
+      document.getElementById('meta-aporte-diario').textContent = formatoRD.format(aporteDiario);
+    }
+
+    inputMetaMonto.addEventListener('input', calcularMetaAhorro);
+    inputMetaSemanas.addEventListener('input', calcularMetaAhorro);
+
+    // --- MÓDULO 7: TRIVIA ---
+    const preguntas = [
+      {
+        texto: "¿Qué ocurre si solo pagas el 'pago mínimo' de tu tarjeta de crédito cada mes?",
+        opciones: [
+          "La deuda se paga rápido y sin intereses.",
+          "Casi todo tu abono se va en intereses acumulados y puedes tardar años en saldar.",
+          "El banco te descuenta una parte de la deuda por fidelidad."
+        ],
+        correcta: 1,
+        explicacion: "El pago mínimo cubre solo los intereses y cargos del mes; el capital apenas disminuye. Lo ideal es pagar el 'saldo al corte' o mucho más del mínimo."
+      },
+      {
+        texto: "¿Por qué un préstamo al '20% mensual' con un prestamista particular es tan peligroso?",
+        opciones: [
+          "Porque no te entregan el dinero completo.",
+          "Porque equivale a más de un 240% de interés al año y no amortiza capital.",
+          "Porque no te permiten pagar antes de tiempo."
+        ],
+        correcta: 1,
+        explicacion: "Una tasa del 20% al mes significa que en solo 5 meses pagas el 100% de lo prestado en puros intereses y aún debes el capital inicial completo."
+      },
+      {
+        texto: "En un San, ¿quién asume el mayor riesgo de perder su dinero?",
+        opciones: [
+          "El que tiene el número 1 porque cobra de primero.",
+          "El que tiene los últimos números, porque presta su dinero gratis y depende de que nadie falle.",
+          "Nadie, el San no tiene ningún riesgo."
+        ],
+        correcta: 1,
+        explicacion: "Los últimos números del San financian a los primeros a tasa cero y absorben el riesgo de que alguien se quede sin pagar o se mude del barrio."
+      },
+      {
+        texto: "En un pequeño negocio (colmado, repostería, salón), ¿qué debe hacerse con el costo de reposición de mercancía?",
+        opciones: [
+          "Guardarlo de inmediato para volver a comprar surtido y no tocarlo para la casa.",
+          "Gastarlo en la comida del hogar y comprar mercancía a crédito.",
+          "Prestarlo al 20% a un vecino."
+        ],
+        correcta: 0,
+        explicacion: "Si mezclas el dinero de reponer inventario con los gastos personales, te 'comes el capital' y el negocio quiebra en pocas semanas."
+      },
+      {
+        texto: "¿Qué es el historial crediticio (Buró de Crédito / DataCrédito / TransUnion)?",
+        opciones: [
+          "Una lista negra de la policía para multas.",
+          "Un registro de tu comportamiento de pago que demuestra si eres confiable para préstamos formales.",
+          "Un impuesto obligatorio de la Dirección General de Impuestos Internos."
+        ],
+        correcta: 1,
+        explicacion: "El historial crediticio no es un castigo: pagar puntualmente tus facturas de teléfono y microcréditos formales te abre las puertas a préstamos a tasas bajas."
+      }
+    ];
+
+    let puntajeTrivia = 0;
+    const respuestasUsuario = new Array(preguntas.length).fill(null);
+
+    function renderizarTrivia() {
+      const container = document.getElementById('trivia-container');
+      container.innerHTML = '';
+
+      preguntas.forEach((q, index) => {
+        const div = document.createElement('div');
+        div.className = 'bg-slate-50 border border-slate-200 p-6 sm:p-7 rounded-2xl space-y-4';
+
+        div.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-800 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+              ${index + 1}
+            </span>
+            <p class="font-extrabold text-slate-900 text-base sm:text-lg">${q.texto}</p>
+          </div>
+          <div class="space-y-3 pl-11">
+            ${q.opciones.map((opt, optIndex) => `
+              <button onclick="responderTrivia(${index}, ${optIndex})" id="opt-${index}-${optIndex}" class="w-full text-left p-4 rounded-xl border text-sm sm:text-base font-semibold transition bg-white border-slate-200 hover:border-brand-600 hover:bg-brand-50 leading-snug">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="feedback-${index}" class="hidden pl-11 text-sm sm:text-base font-semibold pt-2"></div>
+        `;
+        container.appendChild(div);
+      });
+      document.getElementById('trivia-puntaje').textContent = `${puntajeTrivia} / ${preguntas.length}`;
+    }
+
+    function responderTrivia(qIndex, optIndex) {
+      if (respuestasUsuario[qIndex] !== null) return;
+      respuestasUsuario[qIndex] = optIndex;
+
+      const q = preguntas[qIndex];
+      const feedbackDiv = document.getElementById(`feedback-${qIndex}`);
+      feedbackDiv.classList.remove('hidden');
+
+      if (optIndex === q.correcta) {
+        puntajeTrivia++;
+        tocarSonidoMoneda();
+        document.getElementById(`opt-${qIndex}-${optIndex}`).className = 'w-full text-left p-4 rounded-xl border text-sm sm:text-base font-extrabold bg-emerald-100 border-emerald-500 text-emerald-950 leading-snug';
+        feedbackDiv.innerHTML = `<span class="text-emerald-700 font-black">✅ ¡Correcto!</span> <span class="text-slate-700">${q.explicacion}</span>`;
+      } else {
+        document.getElementById(`opt-${qIndex}-${optIndex}`).className = 'w-full text-left p-4 rounded-xl border text-sm sm:text-base font-extrabold bg-rose-100 border-rose-500 text-rose-950 leading-snug';
+        document.getElementById(`opt-${qIndex}-${q.correcta}`).className = 'w-full text-left p-4 rounded-xl border text-sm sm:text-base font-extrabold bg-emerald-50 border-emerald-400 text-emerald-950 leading-snug';
+        feedbackDiv.innerHTML = `<span class="text-rose-700 font-black">❌ Incorrecto.</span> <span class="text-slate-700">${q.explicacion}</span>`;
+      }
+
+      document.getElementById('trivia-puntaje').textContent = `${puntajeTrivia} / ${preguntas.length}`;
+    }
+
+    function reiniciarTrivia() {
+      puntajeTrivia = 0;
+      respuestasUsuario.fill(null);
+      renderizarTrivia();
+    }
+
+    function actualizarDiploma() {
+      const nombre = document.getElementById('nombre-estudiante').value.trim();
+      if (nombre) {
+        document.getElementById('diploma-nombre').textContent = nombre;
+        tocarSonidoMoneda();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      calcularPresupuesto();
+      calcularSan();
+      calcularComparadorDeuda();
+      calcularCuotitas();
+      calcularCaja();
+      calcularMetaAhorro();
+      renderizarTrivia();
+    });
+  </script>
+</body>
+</html>
